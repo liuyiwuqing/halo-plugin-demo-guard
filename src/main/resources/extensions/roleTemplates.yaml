@@ -1,0 +1,12 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: rt-console.demoguard.muyin.site-view
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/ui-permissions: |
+      ["plugin:demoguard:console:view"]
+    rbac.authorization.halo.run/display-name: "查看演示站防护"
+    rbac.authorization.halo.run/module: "演示站防护"
+rules: []

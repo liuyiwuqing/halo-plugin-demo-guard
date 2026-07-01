@@ -1,0 +1,98 @@
+.demoguard-admin-shell {
+  min-height: 100%;
+  padding: 24px;
+  background: #f8fafc;
+}
+
+.demoguard-admin-shell-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.demoguard-admin-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.demoguard-admin-title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.demoguard-admin-subtitle {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.demoguard-admin-state {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid #fed7aa;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.demoguard-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.demoguard-admin-panel {
+  min-height: 132px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.demoguard-admin-panel__label {
+  display: block;
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.demoguard-admin-panel__value {
+  display: block;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.demoguard-admin-panel__desc {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .demoguard-admin-shell {
+    padding: 16px;
+  }
+
+  .demoguard-admin-header {
+    flex-direction: column;
+  }
+
+  .demoguard-admin-grid {
+    grid-template-columns: 1fr;
+  }
+}

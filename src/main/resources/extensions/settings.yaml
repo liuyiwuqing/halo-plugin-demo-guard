@@ -1,0 +1,89 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: plugin-demo-guard-settings
+spec:
+  forms:
+    - group: general
+      label: 基础设置
+      formSchema:
+        - $formkit: switch
+          name: enabled
+          id: enabled
+          key: enabled
+          label: 启用演示站防护
+          value: false
+          help: 建议确认演示角色标识和放行路径后再开启，默认关闭避免误伤管理员。
+        - $formkit: select
+          id: demoRoleIdentifiers
+          key: demoRoleIdentifiers
+          name: demoRoleIdentifiers
+          label: 演示角色标识
+          value: []
+          searchable: true
+          clearable: true
+          multiple: true
+          action: /api/v1alpha1/roles?labelSelector=!halo.run/role-template
+          requestOption:
+            method: GET
+            pageField: page
+            sizeField: size
+            totalField: total
+            itemsField: items
+            labelField: metadata.annotations['rbac.authorization.halo.run/display-name']
+            valueField: metadata.name
+            fieldSelectorKey: metadata.name
+          help: 选择实际的 Halo 角色，保存值为角色 metadata.name 数组，会与当前登录用户的角色绑定做匹配。
+          validation: required
+        - $formkit: switch
+          name: blockWriteRequests
+          id: blockWriteRequests
+          key: blockWriteRequests
+          label: 拦截写请求
+          value: true
+          help: 拦截 POST、PUT、PATCH 等可能修改数据的请求。
+        - $formkit: switch
+          name: blockDeleteRequests
+          id: blockDeleteRequests
+          key: blockDeleteRequests
+          label: 拦截删除请求
+          value: true
+          help: 拦截 DELETE 请求。
+        - $formkit: textarea
+          name: protectedPathPatterns
+          id: protectedPathPatterns
+          key: protectedPathPatterns
+          label: 保护路径
+          value: "/apis/api.console.halo.run/v1alpha1/posts/*/publish
+/apis/api.console.halo.run/v1alpha1/posts/*/unpublish
+/apis/api.console.halo.run/v1alpha1/posts/*/recycle
+/apis/content.halo.run/v1alpha1/posts/**
+/apis/console.api.security.halo.run/v1alpha1/users/**
+/apis/api.console.halo.run/v1alpha1/users
+/api/v1alpha1/users/**
+/apis/api.console.halo.run/v1alpha1/users/test/permissions
+/api/v1alpha1/roles/**
+/apis/api.console.halo.run/v1alpha1/attachments/upload
+/apis/storage.halo.run/v1alpha1/attachments/**
+/apis/content.halo.run/v1alpha1/singlepages/**
+/apis/api.console.halo.run/v1alpha1/themes/*/reset-config
+/apis/theme.halo.run/v1alpha1/themes/**
+/apis/api.console.halo.run/v1alpha1/plugins/*/plugin-state
+/apis/api.console.halo.run/v1alpha1/plugins/*/reset-config
+/apis/plugin.halo.run/v1alpha1/plugins/**
+/apis/console.api.halo.run/v1alpha1/systemconfigs/basic
+/apis/migration.halo.run/v1alpha1/backups
+/apis/console.api.migration.halo.run/v1alpha1/restorations
+/apis/api.console.halo.run/v1alpha1/users/-/password
+/apis/api.console.halo.run/v1alpha1/users/-
+/apis/uc.api.security.halo.run/v1alpha1/personalaccesstokens
+/apis/uc.api.security.halo.run/v1alpha1/authentications/two-factor/settings/enabled
+/apis/uc.api.security.halo.run/v1alpha1/authentications/two-factor/totp"
+          help: 每行一个路径模式，支持 * 和 **。默认保护 Halo API。
+        - $formkit: textarea
+          name: allowedPathPatterns
+          id: allowedPathPatterns
+          key: allowedPathPatterns
+          label: 放行路径
+          value: "/apis/console.demoguard.muyin.site/**"
+          help: 每行一个路径模式，优先级高于保护路径。
