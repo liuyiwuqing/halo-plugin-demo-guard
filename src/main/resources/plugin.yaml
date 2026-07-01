@@ -19,7 +19,7 @@ spec:
   repo: https://github.com/liuyiwuqing/halo-plugin-demo-guard
   issues: https://github.com/liuyiwuqing/halo-plugin-demo-guard/issues
   displayName: "演示站防护"
-  description: "限制演示角色在 Halo 控制台执行高风险写操作。"
+  description: "限制演示角色在 Halo 控制台执行高风险操作。"
   license:
     - name: "GPL-3.0"
       url: "https://www.gnu.org/licenses/gpl-3.0.html"
