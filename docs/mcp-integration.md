@@ -20,7 +20,7 @@
 
 - 读取设置复用 `ReactiveSettingFetcher.fetch(DemoGuardSetting.GROUP, DemoGuardSetting.class)`，缺失时回退 `DemoGuardSetting.defaults()`（默认关闭）。
 - 写入设置直接更新插件 ConfigMap（`PluginContext#getConfigMapName()`）的 `general` 键：ConfigMap 不存在时创建，存在时仅替换 `general` 键；`general` 分组用 Jackson 序列化 `DemoGuardSetting`。
-- 响应 Schema 的 `additionalProperties: false`，输入枚举非法 → `INVALID_ARGUMENT`；写入异常 → `INTERNAL` 且不泄漏异常正文。
+- 响应 Schema 的 `additionalProperties: false`；错误码：输入枚举非法 → `INVALID_ARGUMENT`，资源不存在 → `NOT_FOUND`，冲突 → `CONFLICT`，授权失败 → `FORBIDDEN`，内部 4.5 秒超时 → `TOOL_TIMEOUT`，写入异常 → `INTERNAL` 且不泄漏异常正文。
 - 不提供完整设置写入工具，避免 MCP 调用覆盖控制台表单中的设置；权限由 MCP Server 统一控制。
 
 ## 验证
